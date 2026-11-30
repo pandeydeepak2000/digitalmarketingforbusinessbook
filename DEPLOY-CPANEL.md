@@ -31,8 +31,8 @@ mkdir -p ~/private-backups && chmod 700 ~/private-backups
 cd ~/digitalmarketingforbusinessbook.com
 STAMP=$(date +%F-%H%M)
 tar -czf ~/private-backups/dmb-files-$STAMP.tar.gz --exclude=wp-content/cache .
-cp -p wp-config.php ~/private-backups/wp-config.php.$STAMP
-cp -p .htaccess ~/private-backups/htaccess.$STAMP
+cp -p wp-config.php ~/private-backups/dmb-wp-config.php.$STAMP
+cp -p .htaccess ~/private-backups/dmb-htaccess.$STAMP
 git rev-parse HEAD > ~/private-backups/dmb-pre-deploy-head.txt 2>/dev/null
 DBN=$(grep -oP "define\(\s*'DB_NAME',\s*'\K[^']+" wp-config.php | tail -1)
 DBU=$(grep -oP "define\(\s*'DB_USER',\s*'\K[^']+" wp-config.php | tail -1)
@@ -44,24 +44,25 @@ The `dmb-db-….sql` file must be larger than 100 KB. If it is 0 bytes, stop and
 
 ## 3. Pull the new code
 
-`wp-config.php` and the old database dump are no longer stored in Git (the repository is public). Git would delete them during the pull, so the long line below moves them out of the folder, pulls, and moves `wp-config.php` straight back (the site is offline for about a second). The database dump stays in `~/private-backups/`, out of the public web folder.
+The server's own `.htaccess` edit (the cPanel "ea-php82" PHP handler) is already included in the repository version, so resetting `.htaccess` below keeps PHP 8.2. `wp-config.php` and the old database dump are no longer stored in Git (the repository is public). Git would delete them during the pull, so the long line below moves them out of the folder, pulls, and moves `wp-config.php` straight back (the site is offline for about a second). The database dump stays in `~/private-backups/`, out of the public web folder.
 
 ```bash
 cd ~/digitalmarketingforbusinessbook.com
-cp -p wp-config.php ~/private-backups/wp-config.live
-git diff --stat > ~/private-backups/server-changes-$(date +%F).txt
-git checkout -- wp-content/themes/twentytwentyfive 2>/dev/null
+cp -p wp-config.php ~/private-backups/dmb-wp-config.live
+cp -p .htaccess ~/private-backups/dmb-htaccess.server
+git diff > ~/private-backups/dmb-server-changes-$(date +%F).patch
+git checkout -- .htaccess wp-content/themes/twentytwentyfive 2>/dev/null
 git fetch origin
 git log --oneline HEAD..origin/main
-mv wp-config.php ~/private-backups/wp-config.moved ; mv digitalmarketingforbusinessbook_live_database.sql ~/private-backups/ 2>/dev/null ; git merge --ff-only origin/main ; mv ~/private-backups/wp-config.moved wp-config.php
-ls -la wp-config.php || cp -p ~/private-backups/wp-config.live wp-config.php
+mv wp-config.php ~/private-backups/dmb-wp-config.moved ; mv digitalmarketingforbusinessbook_live_database.sql ~/private-backups/ 2>/dev/null ; git merge --ff-only origin/main ; mv ~/private-backups/dmb-wp-config.moved wp-config.php
+ls -la wp-config.php || cp -p ~/private-backups/dmb-wp-config.live wp-config.php
 git log -1 --oneline
 git status --short | head
 ```
 
 - The last line must show the newest commit on GitHub.
 - **"Not possible to fast-forward"** or **"would be overwritten"**: stop and send the output (wp-config.php is already restored).
-- `ls -la wp-config.php` must list the file. If it does not: `cp -p ~/private-backups/wp-config.live wp-config.php`.
+- `ls -la wp-config.php` must list the file. If it does not: `cp -p ~/private-backups/dmb-wp-config.live wp-config.php`.
 
 ## 4. Permissions and syntax check
 
@@ -142,7 +143,7 @@ Code:
 ```bash
 cd ~/digitalmarketingforbusinessbook.com
 git reset --keep $(cat ~/private-backups/dmb-pre-deploy-head.txt)
-cp -p ~/private-backups/wp-config.live wp-config.php
+cp -p ~/private-backups/dmb-wp-config.live wp-config.php
 ```
 
 Database (overwrites the whole database with the step-2 backup):
@@ -165,12 +166,12 @@ After the step-2 backup:
 
 ```bash
 cd ~/digitalmarketingforbusinessbook.com
-cp -p wp-config.php ~/private-backups/wp-config.live
+cp -p wp-config.php ~/private-backups/dmb-wp-config.live
 git init -q
 git remote add origin https://github.com/pandeydeepak2000/digitalmarketingforbusinessbook.git
 git fetch origin main
 git checkout -f -B main origin/main
-cp -p ~/private-backups/wp-config.live wp-config.php
+cp -p ~/private-backups/dmb-wp-config.live wp-config.php
 git log -1 --oneline
 ```
 

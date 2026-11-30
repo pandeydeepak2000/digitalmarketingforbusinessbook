@@ -44,19 +44,19 @@ The `dmb-db-….sql` file must be larger than 100 KB. If it is 0 bytes, stop and
 
 ## 3. Pull the new code
 
-`wp-config.php` and the old database dump are no longer stored in Git (the repository is public). They are first un-tracked (`git rm --cached` keeps the files on disk), so the pull cannot delete `wp-config.php`. A copy is saved anyway.
+`wp-config.php` and the old database dump are no longer stored in Git (the repository is public). Git would delete them during the pull, so the long line below moves them out of the folder, pulls, and moves `wp-config.php` straight back (the site is offline for about a second). The database dump stays in `~/private-backups/`, out of the public web folder.
 
 ```bash
 cd ~/digitalmarketingforbusinessbook.com
 cp -p wp-config.php ~/private-backups/wp-config.live
 git diff --stat > ~/private-backups/server-changes-$(date +%F).txt
 git checkout -- wp-content/themes/twentytwentyfive 2>/dev/null
-git rm -q --cached --ignore-unmatch wp-config.php digitalmarketingforbusinessbook_live_database.sql
 git fetch origin
 git log --oneline HEAD..origin/main
-git merge --ff-only origin/main
+mv wp-config.php ~/private-backups/wp-config.moved ; mv digitalmarketingforbusinessbook_live_database.sql ~/private-backups/ 2>/dev/null ; git merge --ff-only origin/main ; mv ~/private-backups/wp-config.moved wp-config.php
 ls -la wp-config.php || cp -p ~/private-backups/wp-config.live wp-config.php
 git log -1 --oneline
+git status --short | head
 ```
 
 - The last line must show the newest commit on GitHub.

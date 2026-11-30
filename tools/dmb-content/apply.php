@@ -78,8 +78,8 @@ $say( "\n-- Author" );
 $admins = get_users( array( 'role' => 'administrator', 'orderby' => 'ID', 'order' => 'ASC', 'number' => 1 ) );
 $author = $admins ? $admins[0] : null;
 if ( $author ) {
-	$bio  = 'Deepak Pandey is the founder and editor of Digital Marketing For Business, a software developer and web practitioner based in India.';
-	$want = array( 'display_name' => 'Deepak Pandey', 'first_name' => 'Deepak', 'last_name' => 'Pandey', 'nickname' => 'Deepak Pandey', 'description' => $bio );
+	$bio  = 'The DMB Editorial Team researches, writes and updates the guides on Digital Marketing For Business.';
+	$want = array( 'display_name' => 'DMB Editorial Team', 'first_name' => '', 'last_name' => '', 'nickname' => 'DMB Editorial Team', 'description' => $bio );
 	$diff = array();
 	foreach ( $want as $k => $v ) {
 		$cur = 'display_name' === $k ? $author->display_name : get_user_meta( $author->ID, $k, true );

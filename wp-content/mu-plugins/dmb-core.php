@@ -3,7 +3,7 @@
  * Plugin Name: Digital Marketing For Business — Site Core
  * Description: Google AdSense + Analytics (Consent Mode v2), SEO meta and structured data, theme shortcodes (byline, breadcrumbs, related posts, contact form), security hardening and legacy redirects.
  * Version: 1.0.0
- * Author: Deepak Pandey
+ * Author: Digital Marketing For Business
  *
  * Must-use plugin: WordPress loads it automatically and it cannot be deactivated from wp-admin.
  */
@@ -17,7 +17,7 @@ const DMB_GA4_ID         = 'G-SNDLMK8H9E';
 const DMB_ADSENSE_CLIENT = 'ca-pub-5847188368436681';
 const DMB_GSC_TOKEN      = 'hqGQLKOd7hV2OFJhYRwpBaDiI2hc_aXdP3DdLmOjMrg';
 const DMB_LOGO_PATH      = '/wp-content/uploads/dmb-nav-logo.jpg';
-const DMB_AUTHOR_NAME    = 'Deepak Pandey';
+const DMB_AUTHOR_NAME    = 'DMB Editorial Team';
 
 /* -------------------------------------------------------------------------
  * 2. <head>: Search Console, GA4 with Consent Mode v2, Google AdSense
@@ -185,7 +185,6 @@ add_action(
 				'name'        => get_bloginfo( 'name' ),
 				'url'         => home_url( '/' ),
 				'logo'        => array( '@type' => 'ImageObject', 'url' => home_url( DMB_LOGO_PATH ) ),
-				'founder'     => array( '@type' => 'Person', 'name' => DMB_AUTHOR_NAME ),
 				'email'       => get_option( 'admin_email' ),
 			);
 			$graph[] = array(
@@ -224,7 +223,7 @@ add_action(
 				'inLanguage'       => 'en-US',
 				'mainEntityOfPage' => $url,
 				'wordCount'        => str_word_count( wp_strip_all_tags( $post->post_content ) ),
-				'author'           => array( '@type' => 'Person', 'name' => DMB_AUTHOR_NAME, 'url' => home_url( '/about-us/' ) ),
+				'author'           => array( '@type' => 'Organization', 'name' => DMB_AUTHOR_NAME, 'url' => home_url( '/about-us/' ) ),
 				'publisher'        => array(
 					'@type' => 'Organization',
 					'@id'   => $org_id,
@@ -282,9 +281,9 @@ function dmb_reading_minutes( $post = null ) {
 	return max( 1, (int) ceil( $words / 220 ) );
 }
 
-function dmb_initials() {
-	$parts = preg_split( '/\s+/', DMB_AUTHOR_NAME );
-	return strtoupper( substr( $parts[0], 0, 1 ) . ( isset( $parts[1] ) ? substr( $parts[1], 0, 1 ) : '' ) );
+/** Byline / author-box avatar: the site logo mark. */
+function dmb_avatar() {
+	return '<span class="dmb-byline-avatar" aria-hidden="true"><img src="' . esc_url( home_url( '/wp-content/uploads/dmb-logo-mark.png' ) ) . '" alt="" width="44" height="44" loading="lazy" /></span>';
 }
 
 add_shortcode(
@@ -305,7 +304,7 @@ add_shortcode(
 			? 'Updated <time datetime="' . esc_attr( get_the_modified_date( 'c', $post ) ) . '">' . esc_html( $updated ) . '</time>'
 			: 'Published <time datetime="' . esc_attr( get_the_date( 'c', $post ) ) . '">' . esc_html( $published ) . '</time>';
 		return '<div class="dmb-byline">'
-			. '<span class="dmb-byline-avatar" aria-hidden="true">' . esc_html( dmb_initials() ) . '</span>'
+			. dmb_avatar()
 			. '<span class="dmb-byline-text"><strong>By <a href="' . esc_url( home_url( '/about-us/' ) ) . '">' . esc_html( DMB_AUTHOR_NAME ) . '</a></strong>'
 			. '<span>' . $dates . '<span class="dmb-byline-sep">·</span>' . esc_html( dmb_reading_minutes( $post ) ) . ' min read</span></span>'
 			. '</div>';
@@ -355,9 +354,9 @@ add_shortcode(
 	'dmb_author_box',
 	static function () {
 		return '<aside class="dmb-author-box" aria-label="About the author">'
-			. '<span class="dmb-byline-avatar" aria-hidden="true">' . esc_html( dmb_initials() ) . '</span>'
+			. dmb_avatar()
 			. '<div><p class="dmb-author-name">Written by ' . esc_html( DMB_AUTHOR_NAME ) . '</p>'
-			. '<p>' . esc_html( DMB_AUTHOR_NAME ) . ' is the founder and editor of Digital Marketing For Business. He is a software developer and web practitioner based in India who has built and run websites and web applications since 2019, and he writes every guide on this site from official platform documentation and established marketing practice.</p>'
+			. '<p>The ' . esc_html( DMB_AUTHOR_NAME ) . ' researches, writes and updates every guide on Digital Marketing For Business. Guides are based on official platform documentation and established marketing practice, and are reviewed when the underlying products or policies change.</p>'
 			. '<p class="dmb-author-links"><a href="' . esc_url( home_url( '/about-us/' ) ) . '">About this site</a> · <a href="' . esc_url( home_url( '/editorial-policy/' ) ) . '">Editorial policy</a> · <a href="' . esc_url( home_url( '/contact-us/' ) ) . '">Report a correction</a></p>'
 			. '</div></aside>';
 	}

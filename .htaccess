@@ -1,15 +1,26 @@
 # ==========================================================================
-# TopBlogTech Enterprise Security Hardening
+# Digital Marketing For Business - security and performance
 # ==========================================================================
+
+# 0. Force HTTPS (one canonical version of every URL)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
 
 # 1. Disable Directory Browsing
 Options -Indexes
 
 # 2. Block access to wp-config.php and database/system backup files
-<FilesMatch "^(wp-config\.php|\.htaccess|\.user\.ini|php\.ini|.*\.sql|.*\.log|readme\.html|license\.txt)$">
+<FilesMatch "^(wp-config\.php|wp-config-local\.php|\.htaccess|\.user\.ini|php\.ini|error_log|.*\.sql|.*\.log|.*\.md|.*\.bak|readme\.html|license\.txt)$">
     Order allow,deny
     Deny from all
 </FilesMatch>
+
+# 2b. Block the command-line tools folder and the Git metadata
+RedirectMatch 404 ^/(tools|\.git)(/|$)
 
 # 3. Block XML-RPC (Prevents 95% of Brute-Force & DDoS Attacks)
 <Files "xmlrpc.php">

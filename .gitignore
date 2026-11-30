@@ -1,14 +1,32 @@
-# WordPress Cache and temporary logs
-wp-content/cache/
-wp-content/backuply/
-wp-content/speedycache-config/
+# ==========================================================================
+# NEVER COMMIT: credentials, database dumps, backups, archives, logs
+# (this repository is PUBLIC on GitHub)
+# ==========================================================================
+wp-config.php
+wp-config-local.php
+.env
+.env.*
+*.sql
+*.sql.*
+*.zip
+*.tar.gz
+*.bak
+*.bak.*
 error_log
 *.log
 
-# Windows thumbnail caches
+# WordPress cache, backups and plugin runtime data
+wp-content/cache/
+wp-content/backuply/
+wp-content/speedycache-config/
+wp-content/upgrade/
+wp-content/debug.log
+
+# OS / editor
 Thumbs.db
 ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
-
-wp-config-local.php
+.DS_Store
+.vscode/
+.idea/

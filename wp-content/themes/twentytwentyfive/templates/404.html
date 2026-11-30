@@ -1,9 +1,22 @@
-<!-- wp:template-part {"slug":"header"} /-->
+<!-- wp:template-part {"slug":"header","tagName":"div"} /-->
 
-<!-- wp:group {"tagName":"main","style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50","left":"var:preset|spacing|50","right":"var:preset|spacing|50"}}},"layout":{"type":"default"}} -->
-<main class="wp-block-group" style="padding-top:var(--wp--preset--spacing--50);padding-right:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50);padding-left:var(--wp--preset--spacing--50)">
-	<!-- wp:pattern {"slug":"twentytwentyfive/hidden-404"} /-->
+<!-- wp:group {"tagName":"main","anchor":"dmb-main","className":"dmb-main dmb-container","layout":{"type":"default"}} -->
+<main class="wp-block-group dmb-main dmb-container" id="dmb-main">
+	<!-- wp:group {"className":"dmb-404","layout":{"type":"default"}} -->
+	<div class="wp-block-group dmb-404">
+		<!-- wp:paragraph {"className":"dmb-eyebrow"} -->
+		<p class="dmb-eyebrow">Error 404</p>
+		<!-- /wp:paragraph -->
+		<!-- wp:heading {"level":1,"className":"dmb-archive-title"} -->
+		<h1 class="wp-block-heading dmb-archive-title">This page could not be found</h1>
+		<!-- /wp:heading -->
+		<!-- wp:paragraph -->
+		<p>The link may be outdated or the page may have moved. Search the guides below or go back to the <a href="/">home page</a>.</p>
+		<!-- /wp:paragraph -->
+		<!-- wp:search {"label":"Search","showLabel":false,"placeholder":"Search articles…","buttonText":"Search","className":"dmb-search-form"} /-->
+	</div>
+	<!-- /wp:group -->
 </main>
 <!-- /wp:group -->
 
-<!-- wp:template-part {"slug":"footer"} /-->
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

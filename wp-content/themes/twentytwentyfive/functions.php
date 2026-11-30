@@ -61,12 +61,12 @@ if ( ! function_exists( 'twentytwentyfive_enqueue_styles' ) ) :
 			get_parent_theme_file_path( $src )
 		);
 
-		// Enqueue Digital Marketing For Business Book Premium Custom Styling
+		// Site design system. Versioned by file modification time so browsers and caches refresh after each deploy.
 		wp_enqueue_style(
-			'topblogtech-premium-style',
+			'dmb-site',
 			get_parent_theme_file_uri( 'assets/css/dmb-premium.css' ),
 			array( 'twentytwentyfive-style' ),
-			time()
+			(string) filemtime( get_parent_theme_file_path( 'assets/css/dmb-premium.css' ) )
 		);
 	}
 endif;
@@ -166,154 +166,7 @@ if ( ! function_exists( 'twentytwentyfive_format_binding' ) ) :
 	}
 endif;
 
-/**
- * Digital Marketing For Business Book Automated SEO & Schema Engine
+/*
+ * Site-specific features (AdSense, analytics, SEO meta, schema, shortcodes, security)
+ * live in wp-content/mu-plugins/dmb-core.php so they survive theme changes.
  */
-function tbt_inject_seo_meta() {
-	$site_name = get_bloginfo( 'name' );
-	$site_desc = get_bloginfo( 'description' );
-	$logo_url  = home_url( '/wp-content/uploads/dmb-nav-logo.jpg' );
-
-	echo "\n<!-- Google Search Console Verification -->\n";
-	echo '<meta name="google-site-verification" content="hqGQLKOd7hV2OFJhYRwpBaDiI2hc_aXdP3DdLmOjMrg" />' . "\n";
-
-	if ( is_singular() ) {
-		global $post;
-		$title          = get_the_title() . ' - ' . $site_name;
-		$excerpt        = has_excerpt() ? get_the_excerpt() : wp_trim_words( strip_shortcodes( $post->post_content ), 26, '...' );
-		$canonical      = get_permalink();
-		$thumb_id       = get_post_thumbnail_id();
-		$image_url      = $thumb_id ? wp_get_attachment_image_url( $thumb_id, 'full' ) : $logo_url;
-		$published_time = get_the_date( 'c' );
-		$modified_time  = get_the_modified_date( 'c' );
-
-		echo "\n<!-- Digital Marketing For Business Book SEO Engine -->\n";
-		echo '<meta name="description" content="' . esc_attr( $excerpt ) . '" />' . "\n";
-		echo '<link rel="canonical" href="' . esc_url( $canonical ) . '" />' . "\n";
-		echo '<meta property="og:type" content="article" />' . "\n";
-		echo '<meta property="og:title" content="' . esc_attr( get_the_title() ) . '" />' . "\n";
-		echo '<meta property="og:description" content="' . esc_attr( $excerpt ) . '" />' . "\n";
-		echo '<meta property="og:url" content="' . esc_url( $canonical ) . '" />' . "\n";
-		echo '<meta property="og:site_name" content="' . esc_attr( $site_name ) . '" />' . "\n";
-		echo '<meta property="og:image" content="' . esc_url( $image_url ) . '" />' . "\n";
-		echo '<meta name="twitter:card" content="summary_large_image" />' . "\n";
-		echo '<meta name="twitter:title" content="' . esc_attr( get_the_title() ) . '" />' . "\n";
-		echo '<meta name="twitter:description" content="' . esc_attr( $excerpt ) . '" />' . "\n";
-		echo '<meta name="twitter:image" content="' . esc_url( $image_url ) . '" />' . "\n";
-
-		// JSON-LD BlogPosting Schema
-		$schema = array(
-			'@context'         => 'https://schema.org',
-			'@type'            => 'BlogPosting',
-			'headline'         => get_the_title(),
-			'description'      => $excerpt,
-			'image'            => $image_url,
-			'datePublished'    => $published_time,
-			'dateModified'     => $modified_time,
-			'author'           => array(
-				'@type' => 'Person',
-				'name'  => get_the_author() ? get_the_author() : 'Editorial Team',
-			),
-			'publisher'        => array(
-				'@type' => 'Organization',
-				'name'  => $site_name,
-				'logo'  => array(
-					'@type' => 'ImageObject',
-					'url'   => $logo_url,
-				),
-			),
-			'mainEntityOfPage' => array(
-				'@type' => 'WebPage',
-				'@id'   => $canonical,
-			),
-		);
-		echo '<script type="application/ld+json">' . json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT ) . '</script>' . "\n";
-	} else {
-		$canonical = home_url( '/' );
-		echo "\n<!-- Digital Marketing For Business Book SEO Engine -->\n";
-		echo '<meta name="description" content="' . esc_attr( $site_desc . ' - High-authority blueprints on tech blogging, video algorithms, AdSense optimization, and modern digital wealth.' ) . '" />' . "\n";
-		echo '<link rel="canonical" href="' . esc_url( $canonical ) . '" />' . "\n";
-		echo '<meta property="og:type" content="website" />' . "\n";
-		echo '<meta property="og:title" content="' . esc_attr( $site_name . ' - Learn | Grow | Earn' ) . '" />' . "\n";
-		echo '<meta property="og:description" content="' . esc_attr( $site_desc ) . '" />' . "\n";
-		echo '<meta property="og:url" content="' . esc_url( $canonical ) . '" />' . "\n";
-		echo '<meta property="og:image" content="' . esc_url( $logo_url ) . '" />' . "\n";
-		echo '<meta name="twitter:card" content="summary_large_image" />' . "\n";
-
-		// Organization & WebSite Schema
-		$site_schema = array(
-			'@context'        => 'https://schema.org',
-			'@type'           => 'WebSite',
-			'name'            => $site_name,
-			'url'             => $canonical,
-			'potentialAction' => array(
-				'@type'       => 'SearchAction',
-				'target'      => home_url( '/?s={search_term_string}' ),
-				'query-input' => 'required name=search_term_string',
-			),
-		);
-		echo '<script type="application/ld+json">' . json_encode( $site_schema, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT ) . '</script>' . "\n";
-	}
-}
-add_action( 'wp_head', 'tbt_inject_seo_meta', 1 );
-
-/**
- * Digital Marketing For Business Book Enterprise Security Hardening
- */
-// 1. Disable XML-RPC completely (Blocks 95% of automated brute-force attacks)
-add_filter( 'xmlrpc_enabled', '__return_false' );
-remove_action( 'wp_head', 'rsd_link' );
-remove_action( 'wp_head', 'wlwmanifest_link' );
-
-// 2. Hide WordPress Version everywhere (prevents bot vulnerability scans)
-remove_action( 'wp_head', 'wp_generator' );
-add_filter( 'the_generator', '__return_empty_string' );
-
-// 3. Prevent Username Enumeration / Author Scans (?author=1)
-if ( ! is_admin() && isset( $_REQUEST['author'] ) ) {
-	wp_redirect( home_url( '/' ), 301 );
-	exit;
-}
-
-// 4. Remove version strings from scripts and styles for security through obscurity
-function tbt_remove_ver_css_js( $src ) {
-	if ( strpos( $src, '?ver=' ) ) {
-		$src = remove_query_arg( 'ver', $src );
-	}
-	return $src;
-}
-// add_filter( 'style_loader_src', 'tbt_remove_ver_css_js', 9999 );
-add_filter( 'script_loader_src', 'tbt_remove_ver_css_js', 9999 );
-
-/**
- * Digital Marketing For Business Book Google Analytics (GA4) Tracking Script
- * Stream: topblog (https://digitalmarketingforbusinessbook.com)
- * Measurement ID: G-SNDLMK8H9E
- */
-function tbt_inject_google_analytics() {
-	?>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-SNDLMK8H9E"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-SNDLMK8H9E');
-</script>
-	<?php
-}
-add_action( 'wp_head', 'tbt_inject_google_analytics', 2 );
-
-
-
-
-function dmb_inject_custom_styles() {
-    $css_file = get_template_directory() . '/assets/css/dmb-premium.css';
-    if ( file_exists( $css_file ) ) {
-        $css_content = file_get_contents( $css_file );
-        echo "\n<!-- DMB Premium Custom Injected Styles (Cache-Bust Guaranteed) -->\n";
-        echo "<style id=\"dmb-critical-styles\">\n" . $css_content . "\n</style>\n";
-    }
-}
-add_action( 'wp_head', 'dmb_inject_custom_styles', 999 );

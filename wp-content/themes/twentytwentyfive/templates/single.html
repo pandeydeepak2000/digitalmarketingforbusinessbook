@@ -1,30 +1,29 @@
-<!-- wp:template-part {"slug":"header"} /-->
+<!-- wp:template-part {"slug":"header","tagName":"div"} /-->
 
-<!-- wp:group {"tagName":"main","className":"tbt-single-main","layout":{"type":"constrained","contentSize":"880px","wideSize":"1100px"}} -->
-<main class="wp-block-group tbt-single-main">
+<!-- wp:group {"tagName":"main","anchor":"dmb-main","className":"dmb-main","layout":{"type":"default"}} -->
+<main class="wp-block-group dmb-main" id="dmb-main">
+	<!-- wp:group {"tagName":"article","className":"dmb-article","layout":{"type":"default"}} -->
+	<article class="wp-block-group dmb-article">
+		<!-- wp:group {"tagName":"header","className":"dmb-article-head","layout":{"type":"default"}} -->
+		<header class="wp-block-group dmb-article-head">
+			<!-- wp:shortcode -->[dmb_breadcrumbs]<!-- /wp:shortcode -->
+			<!-- wp:post-terms {"term":"category","className":"dmb-article-cats"} /-->
+			<!-- wp:post-title {"level":1,"className":"dmb-article-title"} /-->
+			<!-- wp:post-excerpt {"className":"dmb-article-standfirst"} /-->
+			<!-- wp:shortcode -->[dmb_byline]<!-- /wp:shortcode -->
+		</header>
+		<!-- /wp:group -->
 
-	<!-- wp:post-terms {"term":"category","className":"tbt-single-category"} /-->
+		<!-- wp:post-featured-image {"aspectRatio":"16/9","sizeSlug":"large","className":"dmb-article-image"} /-->
 
-	<!-- wp:post-title {"level":1,"className":"tbt-single-title"} /-->
+		<!-- wp:post-content {"className":"dmb-prose","layout":{"type":"default"}} /-->
 
-	<!-- wp:group {"className":"tbt-single-meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
-	<div class="wp-block-group tbt-single-meta">
-		<!-- wp:post-author-name {"isLink":false,"className":"tbt-author-badge"} /-->
-		<!-- wp:post-date {"format":"F j, Y","className":"tbt-date-badge"} /-->
-	</div>
+		<!-- wp:shortcode -->[dmb_author_box]<!-- /wp:shortcode -->
+	</article>
 	<!-- /wp:group -->
 
-	<!-- wp:post-featured-image {"aspectRatio":"16/9","className":"tbt-single-featured-image"} /-->
-
-	<!-- wp:post-content {"className":"tbt-single-content"} /-->
-
-	<!-- wp:group {"className":"tbt-article-footer","layout":{"type":"constrained"}} -->
-	<div class="wp-block-group tbt-article-footer">
-		<!-- wp:pattern {"slug":"twentytwentyfive/post-navigation"} /-->
-	</div>
-	<!-- /wp:group -->
-
+	<!-- wp:shortcode -->[dmb_related]<!-- /wp:shortcode -->
 </main>
 <!-- /wp:group -->
 
-<!-- wp:template-part {"slug":"footer"} /-->
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->

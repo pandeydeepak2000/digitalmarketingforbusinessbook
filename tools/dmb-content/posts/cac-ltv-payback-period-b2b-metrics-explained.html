@@ -1,0 +1,185 @@
+<p>Customer acquisition cost (CAC), customer lifetime value (LTV) and CAC payback period are three of the most useful numbers a B2B company can track. Together they answer a simple question: when you spend money to win a customer, how much do you get back, and how long does it take?</p>
+
+<p>They are also easy to calculate in misleading ways. Leaving out salaries, using revenue instead of gross margin or trusting a churn rate from a handful of customers can make a struggling business look healthy. This guide explains each metric, gives the formulas, works through illustrative examples step by step and covers the mistakes to avoid.</p>
+
+<div class="dmb-takeaways"><p class="dmb-box-title">Key takeaways</p><ul>
+<li>CAC should include all the sales and marketing costs of winning new customers, not just ad spend.</li>
+<li>Blended CAC and paid CAC answer different questions, so track both and label them clearly.</li>
+<li>Calculate LTV on gross margin, not revenue, and treat it as an estimate rather than a fact.</li>
+<li>CAC payback shows how many months of gross margin it takes to recover acquisition cost, which matters for cash.</li>
+<li>Cohort analysis shows what actually happened to groups of customers, which is more reliable than averages alone.</li>
+</ul></div>
+
+<h2>The core formulas</h2>
+
+<p>Here are the standard versions of each metric. Companies adjust the details, so the most important thing is to define your version clearly and apply it consistently.</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>Metric</th><th>Formula</th><th>What it tells you</th></tr></thead><tbody>
+<tr><td>Blended CAC</td><td><code>Total sales and marketing cost ÷ new customers acquired</code></td><td>Average cost to win a customer across all channels</td></tr>
+<tr><td>Paid CAC</td><td><code>Paid acquisition cost ÷ new customers from paid channels</code></td><td>Cost to win a customer through paid channels specifically</td></tr>
+<tr><td>Gross-margin-adjusted LTV</td><td><code>(Average monthly revenue per account × gross margin %) ÷ monthly churn rate</code></td><td>Estimated gross profit from a typical customer over their lifetime</td></tr>
+<tr><td>LTV:CAC ratio</td><td><code>LTV ÷ CAC</code></td><td>How many times over a customer repays the cost of acquiring them</td></tr>
+<tr><td>CAC payback (months)</td><td><code>CAC ÷ (average monthly revenue per account × gross margin %)</code></td><td>How long it takes to earn back acquisition cost from gross margin</td></tr>
+</tbody></table></figure>
+
+<p>The sections below explain each one and then apply them to a single illustrative company so you can follow the arithmetic.</p>
+
+<h2>Customer acquisition cost (CAC)</h2>
+
+<p>CAC is the average cost of winning one new customer during a period. The numerator should capture the real cost of acquisition, which usually includes more than media spend.</p>
+
+<h3>What to include</h3>
+
+<ul>
+<li>Paid media and sponsorships.</li>
+<li>Salaries, commissions and benefits for sales and marketing staff, or the share of their time spent on new business.</li>
+<li>Agencies, freelancers and contractors.</li>
+<li>Sales and marketing software.</li>
+<li>Events, content production and other program costs.</li>
+</ul>
+
+<p>Costs focused on existing customers, such as account management for renewals, are usually excluded from new-customer CAC. Likewise, customers gained through upsells to existing accounts should not be counted as new customers.</p>
+
+<h3>Blended CAC vs. paid CAC</h3>
+
+<p><strong>Blended CAC</strong> divides all acquisition costs by all new customers, including those who arrived through organic search, referrals and word of mouth. It shows the overall efficiency of your go-to-market engine.</p>
+
+<p><strong>Paid CAC</strong> isolates customers acquired through paid channels and divides paid costs by them. It tells you whether paid acquisition pays for itself, which matters when deciding whether to increase budgets. Some teams calculate paid CAC on media spend alone; others include a share of the people and tools involved. Either can be useful, but say which one you are reporting.</p>
+
+<p>Because organic and referral customers have little direct media cost, blended CAC is often lower than paid CAC. That can hide an expensive paid program, so look at both. Attributing customers to channels requires a consistent method; <a href="/b2b-marketing-attribution-models-explained/">B2B marketing attribution models explained</a> covers the main options.</p>
+
+<h3>Worked example: CAC</h3>
+
+<p>Illustrative numbers: suppose a B2B software company spends the following on acquisition in one quarter.</p>
+
+<ul>
+<li>Paid media: $40,000.</li>
+<li>Sales and marketing salaries, tools, content and other costs: $50,000.</li>
+<li>Total acquisition cost: $90,000.</li>
+</ul>
+
+<p>During the quarter it wins 30 new customers. Ten came from paid channels and twenty from organic search, referrals and outbound.</p>
+
+<ul>
+<li>Blended CAC = $90,000 ÷ 30 = <strong>$3,000</strong>.</li>
+<li>Paid CAC (media only) = $40,000 ÷ 10 = <strong>$4,000</strong>.</li>
+</ul>
+
+<p>The paid figure is higher than the blended one, even before adding any share of salaries. If the company only reported blended CAC, it would understate what paid customers really cost.</p>
+
+<h2>Customer lifetime value (LTV)</h2>
+
+<p>LTV estimates how much value a customer generates over the whole relationship. For decisions about acquisition spend, the useful version is based on gross margin, because revenue that is consumed by hosting, support or delivery costs is not available to repay acquisition.</p>
+
+<h3>The gross-margin-adjusted formula</h3>
+
+<p>A common approach for subscription businesses multiplies average monthly revenue per account (ARPA) by gross margin, then divides by the monthly churn rate. Dividing by churn is a shortcut for multiplying by the average customer lifetime, since average lifetime in months is roughly 1 ÷ monthly churn when churn is steady.</p>
+
+<h3>Worked example: LTV</h3>
+
+<p>Continuing the illustrative company:</p>
+
+<ul>
+<li>ARPA: $500 per month.</li>
+<li>Gross margin: 80 percent.</li>
+<li>Monthly customer churn: 2.5 percent.</li>
+</ul>
+
+<p>Monthly gross margin per account = $500 × 0.80 = $400. Average lifetime = 1 ÷ 0.025 = 40 months.</p>
+
+<ul>
+<li>Revenue LTV = $500 × 40 = $20,000.</li>
+<li>Gross-margin-adjusted LTV = $400 × 40 = <strong>$16,000</strong>.</li>
+</ul>
+
+<p>The difference is $4,000 per customer. Using revenue LTV would overstate how much the company can afford to spend on acquisition by a quarter.</p>
+
+<div class="dmb-callout"><p>Warning: The churn-based formula assumes churn stays constant forever. With very low churn it produces very long lifetimes and very large LTVs. Many teams cap the lifetime, for example at three to five years, or use only the period they have real data for, to keep LTV grounded.</p></div>
+
+<h2>The LTV:CAC ratio and its limits</h2>
+
+<p>The LTV:CAC ratio compares the estimated lifetime gross margin of a customer with what it cost to acquire them.</p>
+
+<ul>
+<li>Blended LTV:CAC = $16,000 ÷ $3,000 ≈ <strong>5.3:1</strong>.</li>
+<li>Paid LTV:CAC = $16,000 ÷ $4,000 = <strong>4:1</strong>.</li>
+</ul>
+
+<p>A commonly cited rule of thumb in subscription businesses is a ratio of around 3:1, with ratios well below that suggesting acquisition may be too expensive and very high ratios sometimes suggesting the company could invest more in growth. Treat that as a starting point for discussion rather than a target that applies to every business.</p>
+
+<h3>Why the ratio can mislead</h3>
+
+<ul>
+<li><strong>It ignores timing.</strong> A 4:1 ratio earned over ten years is very different, in cash terms, from 4:1 earned over two.</li>
+<li><strong>It inherits LTV's uncertainty.</strong> Small changes in the churn assumption can swing LTV, and therefore the ratio, dramatically.</li>
+<li><strong>Averages hide segments.</strong> A healthy overall ratio can combine a very profitable segment with an unprofitable one.</li>
+<li><strong>It can be gamed.</strong> Leaving salaries out of CAC or using revenue LTV inflates the ratio without improving the business.</li>
+</ul>
+
+<p>This is why the ratio is best read alongside payback period.</p>
+
+<h2>CAC payback period</h2>
+
+<p>CAC payback measures how many months of gross margin it takes to recover the cost of acquiring a customer. It is especially important for companies that fund growth from cash flow, because money spent on acquisition is tied up until it is earned back.</p>
+
+<h3>Worked example: payback</h3>
+
+<ul>
+<li>Blended payback = $3,000 ÷ $400 = <strong>7.5 months</strong>.</li>
+<li>Paid payback = $4,000 ÷ $400 = <strong>10 months</strong>.</li>
+</ul>
+
+<p>In other words, a typical customer acquired through paid channels needs to stay about ten months before the company recovers its acquisition cost. If many paid customers churn before then, the paid program is losing money on them even if the LTV:CAC ratio looks healthy.</p>
+
+<h3>Annual contracts and cash</h3>
+
+<p>If customers pay annually in advance, cash comes in sooner than monthly revenue suggests, which helps with funding growth. The gross-margin payback calculation is still worth tracking, because it reflects underlying unit economics rather than billing terms.</p>
+
+<h2>Cohort thinking: what actually happened</h2>
+
+<p>The formulas above rely on averages and assumptions. Cohort analysis checks them against reality by following a group of customers acquired in the same period and tracking the gross margin they actually produce.</p>
+
+<p>Illustrative example: suppose the company acquires a cohort of 20 customers in one month at the blended CAC of $3,000, for a total acquisition cost of $60,000. Each active customer produces $400 of monthly gross margin. One customer churns after month 3 and another after month 6.</p>
+
+<figure class="wp-block-table"><table><thead><tr><th>Months</th><th>Active customers</th><th>Gross margin in period</th><th>Cumulative gross margin</th><th>Position vs. $60,000 CAC</th></tr></thead><tbody>
+<tr><td>1–3</td><td>20</td><td>$24,000</td><td>$24,000</td><td>−$36,000</td></tr>
+<tr><td>4–6</td><td>19</td><td>$22,800</td><td>$46,800</td><td>−$13,200</td></tr>
+<tr><td>7–9</td><td>18</td><td>$21,600</td><td>$68,400</td><td>+$8,400</td></tr>
+<tr><td>10–12</td><td>18</td><td>$21,600</td><td>$90,000</td><td>+$30,000</td></tr>
+</tbody></table></figure>
+
+<p>After month 6 the cohort still needs $13,200. With 18 customers producing $7,200 a month, cumulative gross margin reaches $54,000 at the end of month 7 and $61,200 at the end of month 8. The cohort therefore pays back during month 8, slightly later than the simple 7.5-month estimate, because of early churn.</p>
+
+<p>Real cohorts are rarely this tidy. Expansion revenue can pull payback earlier, while discounts and early churn push it later. Building a cohort table like this for each quarter's new customers, ideally split by channel or segment, shows whether your unit economics are improving or getting worse.</p>
+
+<div class="dmb-callout"><p>Tip: Keep a simple spreadsheet with one row per acquisition cohort and one column per month. Even a rough version will tell you more about your business than a single LTV number.</p></div>
+
+<h2>Common mistakes to avoid</h2>
+
+<ul>
+<li><strong>Counting only ad spend in CAC.</strong> For most B2B companies, people are the largest acquisition cost.</li>
+<li><strong>Using revenue instead of gross margin.</strong> This overstates both LTV and how quickly you recover CAC.</li>
+<li><strong>Ignoring the time lag.</strong> With long sales cycles, this quarter's customers came from earlier spending. Consider offsetting spend by your typical sales cycle length.</li>
+<li><strong>Trusting small samples.</strong> A churn rate calculated from a few customers or a few months is fragile.</li>
+<li><strong>Mixing segments.</strong> Small accounts and enterprise accounts often have very different CAC, churn and payback; report them separately.</li>
+<li><strong>Counting leads instead of customers.</strong> Cost per lead is useful, but it is not CAC.</li>
+<li><strong>Changing definitions over time.</strong> If the formula changes, restate the history so trends remain comparable.</li>
+</ul>
+
+<h2>Putting the metrics to work</h2>
+
+<p>Used together, these metrics help you make better budget decisions. If a channel has a long payback, you might improve conversion rates, focus on higher-value segments or adjust pricing before scaling spend. If paid search shows a short payback and stable retention, that is evidence for investing more; the guide to <a href="/google-ads-for-b2b-lead-generation/">Google Ads for B2B lead generation</a> covers how to scale that channel carefully. For the wider planning context, see the <a href="/b2b-digital-marketing-strategy-growth-playbook/">B2B digital marketing strategy playbook</a>.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="dmb-faq">
+<h3>What is a good CAC payback period for a B2B company?</h3>
+<p>It depends on your funding, margins and retention. Companies that fund growth from cash flow usually need shorter payback periods than well-funded companies that can wait longer. Compare your payback with your typical customer lifetime and your cash position rather than relying on a single benchmark.</p>
+<h3>Should CAC include salaries?</h3>
+<p>For a full picture, yes. Salaries, commissions and benefits for the people who win new business are usually a large part of acquisition cost. You can also report a media-only CAC for channel decisions, as long as it is clearly labeled.</p>
+<h3>How do I calculate LTV without much historical data?</h3>
+<p>Use conservative assumptions, cap the customer lifetime and update the estimate as real retention data arrives. Cohort tables built from your earliest customers are a better guide than industry averages, even if the samples are small.</p>
+<h3>Is LTV:CAC or payback period more important?</h3>
+<p>They answer different questions. LTV:CAC estimates long-term return, while payback shows how quickly cash comes back. Most teams watch both, and payback often matters more when cash is limited.</p>
+</div>
+
+<p>CAC, LTV and payback are only as good as the definitions and data behind them. Choose clear formulas, include the full cost of acquisition, use gross margin, check your averages against real cohorts and revisit the numbers each quarter as your business changes.</p>

@@ -2,40 +2,43 @@
 /**
  * Title: Hidden blog heading
  * Slug: twentytwentyfive/hidden-blog-heading
- * Description: Executive Hero for Digital Marketing For Business Book
+ * Description: Home page introduction for Digital Marketing For Business.
  * Inserter: no
  */
-$home_url = home_url( '/' );
+
+$dmb_home   = home_url( '/' );
+$dmb_count  = (int) wp_count_posts()->publish;
+$dmb_paged  = function_exists( 'get_query_var' ) ? max( 1, (int) get_query_var( 'paged' ) ) : 1;
+$dmb_topics = array(
+	'b2b-marketing'           => 'B2B Marketing',
+	'lead-generation'         => 'Lead Generation',
+	'sales-funnels'           => 'Sales Funnels',
+	'conversion-optimization' => 'Conversion Optimization',
+	'growth-strategy'         => 'Growth Strategy',
+);
 ?>
 <!-- wp:html -->
-<section class="dmb-hero-section">
-	<div class="dmb-hero-glow"></div>
-	<div class="dmb-hero-content">
-		<div class="dmb-hero-badge">
-			<span class="dmb-badge-icon">📈</span>
-			<span>SCALE • ACQUIRE • DOMINATE</span>
+<?php if ( 1 === $dmb_paged ) : ?>
+<section class="dmb-hero">
+	<div class="dmb-hero-inner">
+		<p class="dmb-eyebrow">Independent B2B marketing guides</p>
+		<h1 class="dmb-hero-title">Practical digital marketing for growing <em>B2B businesses</em></h1>
+		<p class="dmb-hero-lead">Step-by-step guides on lead generation, sales funnels, conversion optimization and growth metrics — clear explanations, worked examples and checklists, without the hype.</p>
+		<div class="dmb-hero-actions">
+			<a class="dmb-btn dmb-btn-primary" href="#dmb-latest">Browse the latest guides</a>
+			<a class="dmb-btn dmb-btn-ghost" href="<?php echo esc_url( $dmb_home . 'b2b-digital-marketing-strategy-growth-playbook/' ); ?>">Start with B2B strategy</a>
 		</div>
-		<h1 class="dmb-hero-title">
-			The Modern Playbook for <span class="dmb-text-gradient">B2B Marketing &amp; Revenue Growth</span>
-		</h1>
-		<p class="dmb-hero-subtitle">
-			Data-backed strategies, account-based funnels, high-ticket client acquisition systems, and executive scaling playbooks for modern founders, CMOs, and revenue leaders.
-		</p>
-		<div class="dmb-hero-tags">
-			<a href="<?php echo esc_url( $home_url . 'category/b2b-marketing/' ); ?>" class="dmb-pill">#B2BMarketing</a>
-			<a href="<?php echo esc_url( $home_url . 'category/lead-generation/' ); ?>" class="dmb-pill">#LeadGeneration</a>
-			<a href="<?php echo esc_url( $home_url . 'category/sales-funnels/' ); ?>" class="dmb-pill">#SalesFunnels</a>
-			<a href="<?php echo esc_url( $home_url . 'category/growth-strategy/' ); ?>" class="dmb-pill">#GrowthHacking</a>
-			<a href="<?php echo esc_url( $home_url . 'category/conversion-optimization/' ); ?>" class="dmb-pill">#ConversionRate</a>
-		</div>
+		<ul class="dmb-topic-chips" aria-label="Topics">
+			<?php foreach ( $dmb_topics as $dmb_slug => $dmb_label ) : ?>
+			<li><a href="<?php echo esc_url( $dmb_home . 'category/' . $dmb_slug . '/' ); ?>"><?php echo esc_html( $dmb_label ); ?></a></li>
+			<?php endforeach; ?>
+		</ul>
 	</div>
 </section>
+<?php endif; ?>
 
-<div class="dmb-section-header">
-	<div class="dmb-section-title-wrap">
-		<span class="dmb-section-bar"></span>
-		<h2 class="dmb-section-title">Featured Playbooks &amp; Strategic Guides</h2>
-		<span class="dmb-badge-count"><?php echo (int) wp_count_posts()->publish; ?> Playbooks</span>
-	</div>
+<div class="dmb-section-head" id="dmb-latest">
+	<h2 class="dmb-section-title"><?php echo 1 === $dmb_paged ? 'Latest guides' : 'More guides'; ?></h2>
+	<span class="dmb-section-meta"><?php echo esc_html( sprintf( _n( '%d article', '%d articles', $dmb_count ), $dmb_count ) ); ?></span>
 </div>
 <!-- /wp:html -->

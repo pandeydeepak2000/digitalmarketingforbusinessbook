@@ -1,0 +1,113 @@
+<p>Every B2B marketing team eventually faces the same question from leadership: which of our channels actually produce revenue? Answering it sounds simple until you look at a real deal. A buyer may have seen a LinkedIn ad, read three blog posts, attended a webinar, received a dozen emails and finally booked a demo after searching for your brand name.</p>
+<p>Attribution models are the rules you use to divide credit for that outcome among the touches that came before it. No model is perfectly accurate, but choosing the right one, and understanding its blind spots, helps you make better budget decisions. This guide explains the common models, where they break down in B2B, and how to set up tracking that produces usable data.</p>
+<div class="dmb-takeaways"><p class="dmb-box-title">Key takeaways</p><ul>
+<li>Single-touch models such as first-touch and last-touch are simple but ignore most of a long B2B journey.</li>
+<li>Multi-touch models such as linear, time-decay, U-shaped and W-shaped spread credit using fixed rules, each with its own bias.</li>
+<li>Data-driven attribution uses statistical modeling but needs volume and only sees trackable touches.</li>
+<li>Self-reported attribution captures influence software cannot see, such as podcasts, peer referrals and dark social.</li>
+<li>Reliable attribution depends on consistent UTMs, clean CRM fields and a shared definition of each funnel stage.</li>
+</ul></div>
+
+<h2>What attribution is trying to answer</h2>
+<p>Attribution is about allocating credit for a conversion, such as a new lead, an opportunity or a closed deal, across the marketing and sales touches that preceded it. The goal is not to find a single "true" answer. It is to give you a consistent, defensible way to compare channels and campaigns.</p>
+<p>Before choosing a model, decide which conversion you are attributing. Credit for lead creation and credit for closed revenue can tell very different stories. Many B2B teams track both, because channels that create early interest are not always the ones present when deals close.</p>
+
+<h2>Single-touch models</h2>
+<h3>First-touch attribution</h3>
+<p>First-touch gives 100 percent of the credit to the first recorded interaction. It answers the question "what brought this person to us?" and tends to favor awareness channels such as paid social, organic search and events.</p>
+<p>Its weakness is that it ignores everything that happened afterward. A channel that introduces many people who never buy can look excellent, while the nurturing that actually moved deals forward gets no credit.</p>
+<h3>Last-touch attribution</h3>
+<p>Last-touch gives all the credit to the final interaction before conversion. It is the default in many tools because it is easy to measure. It tends to favor branded search, direct traffic and retargeting.</p>
+<p>In B2B, last-touch often over-credits channels that capture demand created elsewhere. A buyer who searched your brand name after weeks of reading your content and hearing about you from a peer will be credited entirely to branded search.</p>
+
+<h2>Multi-touch rule-based models</h2>
+<h3>Linear</h3>
+<p>Linear attribution splits credit equally across every recorded touch. It is easy to explain and acknowledges that the full journey matters. The downside is that it treats a passing ad impression and a demo request as equally important.</p>
+<h3>Time-decay</h3>
+<p>Time-decay gives more credit to touches closer to the conversion and less to earlier ones, typically using a half-life setting. It reflects the idea that recent interactions are more influential. In long B2B cycles, however, it can heavily discount the content or event that first created interest months earlier.</p>
+<h3>U-shaped (position-based)</h3>
+<p>U-shaped attribution emphasizes two key moments: the first touch and the lead-creation touch. A common convention gives 40 percent to each and splits the remaining 20 percent across all other touches. It suits teams focused on generating and converting leads.</p>
+<h3>W-shaped</h3>
+<p>W-shaped adds a third key moment: opportunity creation. A common convention gives 30 percent each to first touch, lead creation and opportunity creation, and spreads the remaining 10 percent across other touches. It fits B2B teams that want to see which channels help turn leads into real sales conversations. Some tools also offer a full-path model that adds credit for the closed-won touch.</p>
+<h3>A worked example</h3>
+<p>For example, suppose a $60,000 opportunity has five recorded touches. Touch 1 is a LinkedIn ad click (first touch). Touch 2 is an organic blog visit. Touch 3 is a webinar registration that creates the lead. Touch 4 is a nurture email click. Touch 5 is a demo request from branded search that creates the opportunity. Here is how each model would allocate credit.</p>
+<figure class="wp-block-table"><table><thead><tr><th>Touch</th><th>First-touch</th><th>Last-touch</th><th>Linear</th><th>U-shaped</th><th>W-shaped</th></tr></thead><tbody>
+<tr><td>1. LinkedIn ad (first)</td><td>$60,000</td><td>$0</td><td>$12,000</td><td>$24,000</td><td>$18,000</td></tr>
+<tr><td>2. Blog visit</td><td>$0</td><td>$0</td><td>$12,000</td><td>$4,000</td><td>$3,000</td></tr>
+<tr><td>3. Webinar (lead created)</td><td>$0</td><td>$0</td><td>$12,000</td><td>$24,000</td><td>$18,000</td></tr>
+<tr><td>4. Nurture email</td><td>$0</td><td>$0</td><td>$12,000</td><td>$4,000</td><td>$3,000</td></tr>
+<tr><td>5. Branded search demo (opportunity created)</td><td>$0</td><td>$60,000</td><td>$12,000</td><td>$4,000</td><td>$18,000</td></tr>
+</tbody></table></figure>
+<p>Each column adds up to $60,000, yet the channel rankings change completely. Under last-touch, branded search looks like the only channel that matters. Under first-touch, LinkedIn does. Under W-shaped, LinkedIn, the webinar and branded search share most of the credit. Time-decay would push credit toward touches 4 and 5, with the exact split depending on the half-life and the dates of each touch.</p>
+<p>This is why the choice of model shapes budget decisions. The same data can justify cutting or doubling a channel depending on which rule you apply.</p>
+
+<h2>Data-driven attribution</h2>
+<p>Data-driven attribution uses statistical modeling to estimate how much each touch contributed, by comparing the paths of people who converted with those who did not. Google Analytics 4 and Google Ads use data-driven attribution as their default model and have retired most of their older rule-based options. Check the current documentation for the models each platform supports, because these options have changed over time.</p>
+<p>Data-driven models can be more nuanced than fixed rules, but they have real limits for B2B companies:</p>
+<ul>
+<li><strong>Volume:</strong> they need enough conversions to find patterns, which many small B2B teams do not have.</li>
+<li><strong>Visibility:</strong> they only see touches the tool can track. Offline meetings, sales calls and peer conversations are invisible.</li>
+<li><strong>Platform scope:</strong> a model inside an ad platform or analytics tool may not see your CRM stages or other channels fully.</li>
+<li><strong>Transparency:</strong> it is harder to explain to stakeholders why a channel received a specific share.</li>
+</ul>
+
+<h2>Self-reported attribution</h2>
+<p>Self-reported attribution simply asks buyers how they found you, usually with a "How did you hear about us?" field on the demo or signup form. It often surfaces sources that tracking software misses entirely, such as a podcast episode, a newsletter mention, a LinkedIn post shared privately or a recommendation from a colleague.</p>
+<h3>How to collect it well</h3>
+<ul>
+<li>Use an open text field rather than a dropdown. Dropdowns push people toward the easiest option and hide specific answers.</li>
+<li>Make it optional or keep it short so it does not hurt conversion rates noticeably.</li>
+<li>Categorize responses regularly into consistent buckets such as podcast, peer referral, search, LinkedIn and community.</li>
+<li>Have sales confirm or add to the answer during the first call, and record it in a CRM field.</li>
+</ul>
+<p>Self-reported data has its own biases. People remember memorable or recent touches, not necessarily the most influential ones. It works best as a complement to software-based attribution, not a replacement.</p>
+
+<h2>Why B2B attribution is hard</h2>
+<h3>Long buying cycles</h3>
+<p>B2B deals can take months. Cookies expire, people switch devices and browsers, and tracking windows in ad platforms may close before a deal is won. Touches from early in the journey are often lost by the time revenue is recorded.</p>
+<h3>Buying committees</h3>
+<p>Several people from the same company usually influence a decision. If your attribution only tracks the contact who filled out the form, you miss what other stakeholders saw. Account-level reporting, which rolls touches from all contacts at a company into one view, gives a fuller picture. This is especially relevant if you run <a href="/account-based-marketing-abm-guide-small-b2b-teams/">account-based marketing</a>.</p>
+<h3>Dark social and offline influence</h3>
+<p>Much B2B research happens where tracking cannot reach: private messages, Slack communities, podcasts, word of mouth and screenshots of posts shared internally. When a buyer then arrives by typing your URL or searching your name, analytics records it as direct or branded search, hiding the real source.</p>
+<div class="dmb-callout"><p>Treat attribution as decision support, not as a precise measurement. Combine model output with self-reported data, sales feedback and controlled tests, such as pausing a channel in one region, before making major budget changes.</p></div>
+
+<h2>Practical setup: UTMs and CRM fields</h2>
+<p>Every model depends on clean data. Most attribution problems in small B2B teams come from inconsistent tracking rather than the wrong model.</p>
+<h3>Standardize UTM parameters</h3>
+<p>UTM parameters are tags added to URLs that tell your analytics tool where a visit came from. Use the five standard parameters consistently:</p>
+<ul>
+<li><code>utm_source</code>: the platform, such as linkedin, google or newsletter.</li>
+<li><code>utm_medium</code>: the channel type, such as paid_social, cpc or email.</li>
+<li><code>utm_campaign</code>: the campaign name, using a fixed naming convention.</li>
+<li><code>utm_content</code>: the specific ad or link variant.</li>
+<li><code>utm_term</code>: the keyword or audience, where relevant.</li>
+</ul>
+<p>Document your conventions in a shared sheet, use lowercase throughout and avoid spaces. Small inconsistencies, such as "LinkedIn" in one campaign and "linkedin" in another, split your reporting.</p>
+<h3>Capture source data in the CRM</h3>
+<p>Analytics tools report on sessions, but revenue lives in your CRM. Use hidden form fields to pass UTM values, the landing page and click IDs into the CRM when a lead converts. Store at least these fields on each contact or lead:</p>
+<ul>
+<li>Original source and campaign (first touch).</li>
+<li>Latest source and campaign before conversion (last touch).</li>
+<li>Lead creation date and opportunity creation date.</li>
+<li>Self-reported source, in the respondent's own words and as a category.</li>
+</ul>
+<p>Many CRMs and marketing automation platforms include multi-touch attribution reports that use this data. Check what your current plan supports before buying a separate tool.</p>
+<h3>Connect ad platforms to CRM outcomes</h3>
+<p>Sending qualified-lead and closed-won outcomes back to ad platforms helps them optimize toward revenue. Our guides to <a href="/google-ads-for-b2b-lead-generation/">Google Ads for B2B lead generation</a> and <a href="/linkedin-ads-b2b-lead-generation-guide/">LinkedIn Ads for B2B lead generation</a> cover how offline conversion data fits into each platform.</p>
+
+<h2>Choosing a model for your team</h2>
+<p>For most small and mid-sized B2B companies, a sensible approach is to report on two or three views side by side rather than relying on one. For example, you might track first-touch to understand demand creation, W-shaped to see which channels move leads to opportunities, and self-reported attribution to capture what software misses.</p>
+<p>Whichever model you use, apply it consistently over time so trends are comparable. Then use the results alongside unit economics, such as the figures in our guide to <a href="/cac-ltv-payback-period-b2b-metrics-explained/">CAC, LTV and payback period</a>, to decide where to invest next.</p>
+
+<h2>Frequently asked questions</h2>
+<div class="dmb-faq">
+<h3>What is the best attribution model for B2B?</h3>
+<p>There is no single best model. Many B2B teams find W-shaped or another multi-touch model useful because it reflects key funnel stages, and they pair it with self-reported attribution. The best choice is one your team understands and applies consistently.</p>
+<h3>Is last-touch attribution ever useful?</h3>
+<p>Yes, for understanding which channels capture existing demand and for optimizing conversion-focused campaigns. Just avoid using it alone to judge channels that create awareness early in the journey.</p>
+<h3>How do I account for dark social in attribution?</h3>
+<p>You cannot track it directly, so ask. A free-text "How did you hear about us?" field, combined with sales notes from first calls, is the most practical way to capture podcasts, communities and peer recommendations.</p>
+<h3>Do I need a dedicated attribution tool?</h3>
+<p>Not necessarily. Start with consistent UTMs, clean CRM fields and the reports your CRM or marketing automation platform already provides. Consider a dedicated tool only when your volume and channel mix outgrow those reports.</p>
+</div>
+<p>Attribution will never give you a perfect map of how buyers decide, especially in B2B. What it can give you is a consistent, honest framework for comparing channels. Get the tracking basics right, choose models that reflect your funnel, listen to what buyers tell you directly, and treat every report as one input into a broader judgment.</p>

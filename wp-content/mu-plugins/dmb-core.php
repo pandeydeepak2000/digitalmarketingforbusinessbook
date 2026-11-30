@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 const DMB_GA4_ID         = 'G-SNDLMK8H9E';
 const DMB_ADSENSE_CLIENT = 'ca-pub-5847188368436681';
 const DMB_GSC_TOKEN      = 'hqGQLKOd7hV2OFJhYRwpBaDiI2hc_aXdP3DdLmOjMrg';
-const DMB_LOGO_PATH      = '/wp-content/uploads/dmb-nav-logo.jpg';
+const DMB_LOGO_PATH      = '/wp-content/uploads/dmb-logo-warm.jpg';
 const DMB_AUTHOR_NAME    = 'DMB Editorial Team';
 
 /* -------------------------------------------------------------------------
@@ -88,7 +88,7 @@ add_action(
 		echo '<link rel="icon" href="' . esc_url( $base . 'dmb-favicon-32.png' ) . '" sizes="32x32" />' . "\n";
 		echo '<link rel="icon" href="' . esc_url( $base . 'dmb-site-icon-512.png' ) . '" sizes="512x512" />' . "\n";
 		echo '<link rel="apple-touch-icon" href="' . esc_url( $base . 'dmb-apple-touch-icon.png' ) . '" />' . "\n";
-		echo '<meta name="theme-color" content="#0f2a52" />' . "\n";
+		echo '<meta name="theme-color" content="#d42a43" />' . "\n";
 	},
 	4
 );

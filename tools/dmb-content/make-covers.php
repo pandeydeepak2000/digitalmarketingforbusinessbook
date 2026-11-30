@@ -59,19 +59,19 @@ foreach ( glob( __DIR__ . '/posts/*.json' ) as $file ) {
 	$im = imagecreatetruecolor( $w, $h );
 	imageantialias( $im, true );
 
-	// Navy diagonal gradient.
+	// Wine-to-crimson diagonal gradient.
 	for ( $y = 0; $y < $h; $y++ ) {
 		for ( $x = 0; $x < $w; $x += 4 ) {
 			$t = ( $x / $w ) * 0.55 + ( $y / $h ) * 0.45;
-			$r = (int) ( 10 + ( 27 - 10 ) * $t );
-			$g = (int) ( 28 + ( 58 - 28 ) * $t );
-			$b = (int) ( 56 + ( 107 - 56 ) * $t );
+			$r = (int) ( 46 + ( 196 - 46 ) * $t );
+			$g = (int) ( 10 + ( 38 - 10 ) * $t );
+			$b = (int) ( 22 + ( 58 - 22 ) * $t );
 			imagefilledrectangle( $im, $x, $y, $x + 3, $y, imagecolorallocate( $im, $r, $g, $b ) );
 		}
 	}
 
 	// Subtle rising bar chart motif on the right (echoes the logo).
-	$bar = imagecolorallocatealpha( $im, 212, 167, 60, 112 );
+	$bar = imagecolorallocatealpha( $im, 255, 140, 70, 100 );
 	$bw  = 70;
 	$gap = 26;
 	$x0  = 1010;
@@ -79,14 +79,14 @@ foreach ( glob( __DIR__ . '/posts/*.json' ) as $file ) {
 		$bx = $x0 + $i * ( $bw + $gap );
 		imagefilledrectangle( $im, $bx, 900 - 110 - $bh, $bx + $bw, 900 - 110, $bar );
 	}
-	$line = imagecolorallocatealpha( $im, 212, 167, 60, 70 );
+	$line = imagecolorallocatealpha( $im, 255, 170, 110, 50 );
 	imagesetthickness( $im, 6 );
 	imageline( $im, 990, 700, 1520, 230, $line );
 
-	// Gold accent rule + category label.
-	$gold  = imagecolorallocate( $im, 212, 167, 60 );
+	// Peach accent rule + category label.
+	$gold  = imagecolorallocate( $im, 255, 179, 138 );
 	$white = imagecolorallocate( $im, 255, 255, 255 );
-	$muted = imagecolorallocate( $im, 190, 202, 222 );
+	$muted = imagecolorallocate( $im, 255, 208, 216 );
 	imagefilledrectangle( $im, 110, 150, 190, 156, $gold );
 	imagettftext( $im, 26, 0, 110, 215, $gold, $sans, $label );
 

@@ -30,3 +30,6 @@ $RECYCLE.BIN/
 .DS_Store
 .vscode/
 .idea/
+
+# Resized copies WordPress generates on the server from the committed covers
+wp-content/uploads/dmb-covers/*-[0-9]*x[0-9]*.jpg

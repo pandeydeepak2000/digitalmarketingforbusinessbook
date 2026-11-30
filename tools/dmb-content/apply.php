@@ -48,7 +48,7 @@ $say( "\n-- Settings" );
 $siteurl = get_option( 'siteurl' );
 $options = array(
 	'blogname'               => 'Digital Marketing For Business',
-	'blogdescription'        => 'Practical B2B marketing guides for growing businesses',
+	'blogdescription'        => 'Practical digital marketing guides for growing businesses',
 	'permalink_structure'    => '/%postname%/',
 	'default_comment_status' => 'closed',
 	'default_ping_status'    => 'closed',

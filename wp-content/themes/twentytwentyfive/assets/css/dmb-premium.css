@@ -229,7 +229,8 @@ ul.dmb-grid, .dmb-grid.wp-block-post-template {
 /* Featured first card on the first page of the home feed */
 body.home:not(.paged) .dmb-grid > li:first-child { grid-column: 1 / -1; }
 body.home:not(.paged) .dmb-grid > li:first-child .dmb-card { display: grid; grid-template-columns: 1.15fr 1fr; }
-body.home:not(.paged) .dmb-grid > li:first-child .dmb-card-media { aspect-ratio: auto; height: 100%; min-height: 320px; }
+body.home:not(.paged) .dmb-grid > li:first-child .dmb-card { align-items: center; }
+body.home:not(.paged) .dmb-grid > li:first-child .dmb-card-media { aspect-ratio: 16 / 9; height: auto; align-self: center; }
 body.home:not(.paged) .dmb-grid > li:first-child .dmb-card-body { padding: clamp(24px, 3.5vw, 44px); justify-content: center; }
 body.home:not(.paged) .dmb-grid > li:first-child .dmb-card-title { font-size: clamp(26px, 2.8vw, 34px) !important; }
 body.home:not(.paged) .dmb-grid > li:first-child .dmb-card-excerpt { font-size: 17px; }

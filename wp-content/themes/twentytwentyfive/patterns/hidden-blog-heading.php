@@ -21,12 +21,12 @@ $dmb_topics = array(
 <?php if ( 1 === $dmb_paged ) : ?>
 <section class="dmb-hero">
 	<div class="dmb-hero-inner">
-		<p class="dmb-eyebrow">Independent B2B marketing guides</p>
-		<h1 class="dmb-hero-title">Practical digital marketing for growing <em>B2B businesses</em></h1>
-		<p class="dmb-hero-lead">Step-by-step guides on lead generation, sales funnels, conversion optimization and growth metrics — clear explanations, worked examples and checklists, without the hype.</p>
+		<p class="dmb-eyebrow">Independent marketing guides for business</p>
+		<h1 class="dmb-hero-title">Practical digital marketing for <em>growing businesses</em></h1>
+		<p class="dmb-hero-lead">Step-by-step guides for small businesses and B2B teams on strategy, local search, email, lead generation, sales funnels and growth metrics — clear explanations, worked examples and checklists, without the hype.</p>
 		<div class="dmb-hero-actions">
 			<a class="dmb-btn dmb-btn-primary" href="#dmb-latest">Browse the latest guides</a>
-			<a class="dmb-btn dmb-btn-ghost" href="<?php echo esc_url( $dmb_home . 'b2b-digital-marketing-strategy-growth-playbook/' ); ?>">Start with B2B strategy</a>
+			<a class="dmb-btn dmb-btn-ghost" href="<?php echo esc_url( $dmb_home . 'digital-marketing-strategy-for-small-business/' ); ?>">Start with the strategy guide</a>
 		</div>
 		<ul class="dmb-topic-chips" aria-label="Topics">
 			<?php foreach ( $dmb_topics as $dmb_slug => $dmb_label ) : ?>
